@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashBuild — Ship Code Faster</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAV */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #00c853;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 50px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.4em;
+            color: #fff;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #00c853;
+        }
+
+        .hero p {
+            color: #888;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #00c853;
+            color: #000;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: #00c853;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1em;
+            border: 1px solid #00c853;
+            margin-left: 10px;
+        }
+
+        /* TRUST BADGE */
+        .trust {
+            text-align: center;
+            padding: 30px 20px;
+            color: #555;
+            font-size: 0.85em;
+        }
+
+        .trust span {
+            color: #00c853;
+            font-weight: bold;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 1.6em;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #141414;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        .card-icon {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .card p {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        /* HOW IT WORKS */
+        .steps {
+            background: #111;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .steps h2 {
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 1.6em;
+        }
+
+        .step {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid #00c853;
+            text-align: left;
+        }
+
+        .step strong {
+            color: #00c853;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .step p {
+            color: #aaa;
+            font-size: 0.95em;
+        }
+
+        /* PRICING */
+        .pricing {
+            padding: 50px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 1.6em;
+        }
+
+        .price-card {
+            background: #141414;
+            padding: 35px 25px;
+            border-radius: 12px;
+            border: 1px solid #00c853;
+        }
+
+        .price-card h3 {
+            color: #fff;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .price-card .price {
+            font-size: 2.2em;
+            color: #00c853;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            max-width: 280px;
+            margin: 0 auto 25px;
+        }
+
+        .price-card li {
+            color: #aaa;
+            padding: 6px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .price-card li::before {
+            content: "✓ ";
+            color: #00c853;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 60px 20px;
+            text-align: center;
+            background: #111;
+        }
+
+        .cta h2 {
+            color: #fff;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #555;
+            font-size: 0.85em;
+            border-top: 1px solid #222;
+        }
+
+        .footer a {
+            color: #00c853;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="logo">⚡ FlashBuild</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Compile & Ship Code in <span>Seconds</span></h1>
+        <p>FlashBuild is a cloud compiler that turns your code into production builds from any device — even your phone.</p>
+        <a href="#pricing" class="btn-primary">Get Started</a>
+        <a href="#features" class="btn-secondary">See How It Works</a>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trust">
+        Trusted by <span>500+</span> developers across Africa
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <h2>Why Developers Choose FlashBuild</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Fast Compilation</h3>
+                <p>Distributed cloud workers compile your projects in parallel. No more waiting on your laptop.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📱</div>
+                <h3>Phone-First</h3>
+                <p>Push code from Termux, Replit, or Acode. FlashBuild handles the heavy lifting in the cloud.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🐳</div>
+                <h3>Docker Ready</h3>
+                <p>Every build runs in an isolated container. Consistent output, zero config headaches.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔔</div>
+                <h3>Instant Deploy</h3>
+                <p>Get a live URL the moment your build passes. Share with clients or ship to production.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps" id="steps">
+        <h2>How It Works</h2>
+        <div class="step">
+            <strong>1. Push Your Code</strong>
+            <p>Upload or connect your repo. FlashBuild detects your stack automatically.</p>
+        </div>
+        <div class="step">
+            <strong>2. Cloud Compiles</strong>
+            <p>Our Docker workers spin up, install dependencies, and compile in parallel.</p>
+        </div>
+        <div class="step">
+            <strong>3. Get Your Link</strong>
+            <p>Download your build or deploy instantly with a custom domain.</p>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <h2>Simple Pricing</h2>
+        <div class="price-card">
+            <h3>Pro Plan</h3>
+            <div class="price">$9/month</div>
+            <ul>
+                <li>Unlimited builds</li>
+                <li>Docker container access</li>
+                <li>Custom domain deploy</li>
+                <li>Priority support</li>
+                <li>Team collaboration</li>
+            </ul>
+            <a href="https://wa.me/2349045093240" class="btn-primary">Subscribe via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Stop Waiting. Start Shipping.</h2>
+        <p>Your next build is one message away.</p>
+        <a href="https://wa.me/2349045093240" class="btn-primary">Contact on WhatsApp</a>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="footer">
+        <p>FlashBuild &copy; 2026</p>
+        <p>
+            <a href="https://wa.me/2349045093240">WhatsApp</a>
+            <a href="#">Twitter/X</a>
+        </p>
+    </section>
+
+</body>
+</html>
